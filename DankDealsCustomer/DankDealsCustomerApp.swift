@@ -23,10 +23,33 @@ struct DankDealsCustomerApp: App {
         }
     }()
 
+    init() {
+        // Initialize auth manager on app launch
+        Task { @MainActor in
+            AuthManager.shared.initialize()
+        }
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            RootView()
         }
         .modelContainer(sharedModelContainer)
+    }
+}
+
+@MainActor
+struct RootView: View {
+    @ObservedObject private var authManager = AuthManager.shared
+    @ObservedObject private var userDefaults = UserDefaultsManager.shared
+
+    var body: some View {
+        if authManager.isAuthenticated {
+            HomeView()
+                .environmentObject(authManager)
+        } else {
+            ContentView()
+                .environmentObject(authManager)
+        }
     }
 }

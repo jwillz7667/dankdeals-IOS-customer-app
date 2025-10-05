@@ -6,56 +6,58 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @EnvironmentObject var authManager: AuthManager
 
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
-                }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
-        }
-    }
+        VStack(spacing: 32) {
+            Spacer()
 
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
+            // Logo/Icon
+            Image(systemName: "leaf.fill")
+                .font(.system(size: 80))
+                .foregroundStyle(Color.dankPrimary)
 
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+            // Title
+            VStack(spacing: 8) {
+                Text("DANK DEALS")
+                    .font(.system(size: 36, weight: .bold))
+                    .foregroundColor(.primaryText)
+
+                Text("Premium Cannabis Delivery")
+                    .font(.system(size: 16))
+                    .foregroundColor(.secondaryText)
             }
+
+            Spacer()
+
+            // Temporary bypass button for development
+            VStack(spacing: 16) {
+                PrimaryButton(
+                    title: "Continue as Guest",
+                    action: {
+                        // Temporarily bypass auth to see the app
+                        Task {
+                            authManager.isAuthenticated = true
+                        }
+                    }
+                )
+                .padding(.horizontal, 32)
+
+                Text("Authentication coming soon")
+                    .font(.caption)
+                    .foregroundColor(.secondaryText)
+            }
+
+            Spacer()
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.background)
     }
 }
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+        .environmentObject(AuthManager.shared)
 }

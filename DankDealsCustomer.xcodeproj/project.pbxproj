@@ -6,6 +6,23 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		2F0AAD4B2E9178390005B976 /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD4A2E9178390005B976 /* Auth */; };
+		2F0AAD4D2E9178390005B976 /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD4C2E9178390005B976 /* Functions */; };
+		2F0AAD4F2E9178390005B976 /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD4E2E9178390005B976 /* PostgREST */; };
+		2F0AAD512E9178390005B976 /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD502E9178390005B976 /* Realtime */; };
+		2F0AAD532E9178390005B976 /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD522E9178390005B976 /* Storage */; };
+		2F0AAD562E91785E0005B976 /* Nuke in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD552E91785E0005B976 /* Nuke */; };
+		2F0AAD582E91785E0005B976 /* NukeExtensions in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD572E91785E0005B976 /* NukeExtensions */; };
+		2F0AAD5A2E91785E0005B976 /* NukeUI in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD592E91785E0005B976 /* NukeUI */; };
+		2F0AAD5C2E91785E0005B976 /* NukeVideo in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD5B2E91785E0005B976 /* NukeVideo */; };
+		2F0AAD5F2E9178B50005B976 /* FirebaseAI in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD5E2E9178B50005B976 /* FirebaseAI */; };
+		2F0AAD612E9178B50005B976 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD602E9178B50005B976 /* FirebaseAnalytics */; };
+		2F0AAD632E9178B50005B976 /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD622E9178B50005B976 /* FirebaseAnalyticsCore */; };
+		2F0AAD652E9178B50005B976 /* FirebaseAnalyticsIdentitySupport in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD642E9178B50005B976 /* FirebaseAnalyticsIdentitySupport */; };
+		2F0AAD672E9178B60005B976 /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = 2F0AAD662E9178B50005B976 /* FirebaseAppCheck */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		2F0AACBB2E90F36A0005B976 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +69,20 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2F0AAD4F2E9178390005B976 /* PostgREST in Frameworks */,
+				2F0AAD652E9178B50005B976 /* FirebaseAnalyticsIdentitySupport in Frameworks */,
+				2F0AAD4D2E9178390005B976 /* Functions in Frameworks */,
+				2F0AAD582E91785E0005B976 /* NukeExtensions in Frameworks */,
+				2F0AAD672E9178B60005B976 /* FirebaseAppCheck in Frameworks */,
+				2F0AAD4B2E9178390005B976 /* Auth in Frameworks */,
+				2F0AAD562E91785E0005B976 /* Nuke in Frameworks */,
+				2F0AAD5F2E9178B50005B976 /* FirebaseAI in Frameworks */,
+				2F0AAD612E9178B50005B976 /* FirebaseAnalytics in Frameworks */,
+				2F0AAD632E9178B50005B976 /* FirebaseAnalyticsCore in Frameworks */,
+				2F0AAD532E9178390005B976 /* Storage in Frameworks */,
+				2F0AAD512E9178390005B976 /* Realtime in Frameworks */,
+				2F0AAD5C2E91785E0005B976 /* NukeVideo in Frameworks */,
+				2F0AAD5A2E91785E0005B976 /* NukeUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +143,20 @@
 			);
 			name = DankDealsCustomer;
 			packageProductDependencies = (
+				2F0AAD4A2E9178390005B976 /* Auth */,
+				2F0AAD4C2E9178390005B976 /* Functions */,
+				2F0AAD4E2E9178390005B976 /* PostgREST */,
+				2F0AAD502E9178390005B976 /* Realtime */,
+				2F0AAD522E9178390005B976 /* Storage */,
+				2F0AAD552E91785E0005B976 /* Nuke */,
+				2F0AAD572E91785E0005B976 /* NukeExtensions */,
+				2F0AAD592E91785E0005B976 /* NukeUI */,
+				2F0AAD5B2E91785E0005B976 /* NukeVideo */,
+				2F0AAD5E2E9178B50005B976 /* FirebaseAI */,
+				2F0AAD602E9178B50005B976 /* FirebaseAnalytics */,
+				2F0AAD622E9178B50005B976 /* FirebaseAnalyticsCore */,
+				2F0AAD642E9178B50005B976 /* FirebaseAnalyticsIdentitySupport */,
+				2F0AAD662E9178B50005B976 /* FirebaseAppCheck */,
 			);
 			productName = DankDealsCustomer;
 			productReference = 2F0AACAB2E90F3680005B976 /* DankDealsCustomer.app */;
@@ -195,6 +240,11 @@
 			);
 			mainGroup = 2F0AACA22E90F3680005B976;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				2F0AAD492E9178390005B976 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+				2F0AAD542E91785E0005B976 /* XCRemoteSwiftPackageReference "Nuke" */,
+				2F0AAD5D2E9178B50005B976 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2F0AACAC2E90F3680005B976 /* Products */;
 			projectDirPath = "";
@@ -558,6 +608,106 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		2F0AAD492E9178390005B976 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+		2F0AAD542E91785E0005B976 /* XCRemoteSwiftPackageReference "Nuke" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/kean/Nuke";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.8.0;
+			};
+		};
+		2F0AAD5D2E9178B50005B976 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2F0AAD4A2E9178390005B976 /* Auth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD492E9178390005B976 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Auth;
+		};
+		2F0AAD4C2E9178390005B976 /* Functions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD492E9178390005B976 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Functions;
+		};
+		2F0AAD4E2E9178390005B976 /* PostgREST */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD492E9178390005B976 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = PostgREST;
+		};
+		2F0AAD502E9178390005B976 /* Realtime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD492E9178390005B976 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Realtime;
+		};
+		2F0AAD522E9178390005B976 /* Storage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD492E9178390005B976 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Storage;
+		};
+		2F0AAD552E91785E0005B976 /* Nuke */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD542E91785E0005B976 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = Nuke;
+		};
+		2F0AAD572E91785E0005B976 /* NukeExtensions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD542E91785E0005B976 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = NukeExtensions;
+		};
+		2F0AAD592E91785E0005B976 /* NukeUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD542E91785E0005B976 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = NukeUI;
+		};
+		2F0AAD5B2E91785E0005B976 /* NukeVideo */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD542E91785E0005B976 /* XCRemoteSwiftPackageReference "Nuke" */;
+			productName = NukeVideo;
+		};
+		2F0AAD5E2E9178B50005B976 /* FirebaseAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD5D2E9178B50005B976 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAI;
+		};
+		2F0AAD602E9178B50005B976 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD5D2E9178B50005B976 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		2F0AAD622E9178B50005B976 /* FirebaseAnalyticsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD5D2E9178B50005B976 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsCore;
+		};
+		2F0AAD642E9178B50005B976 /* FirebaseAnalyticsIdentitySupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD5D2E9178B50005B976 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsIdentitySupport;
+		};
+		2F0AAD662E9178B50005B976 /* FirebaseAppCheck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 2F0AAD5D2E9178B50005B976 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAppCheck;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2F0AACA32E90F3680005B976 /* Project object */;
 }
