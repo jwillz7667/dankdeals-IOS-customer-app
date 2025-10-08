@@ -16,6 +16,26 @@ protocol OrderRepositoryProtocol {
     func rateOrder(id: String, rating: Int, review: String?) async throws
 }
 
+struct CreateOrderParams: Codable {
+    let userIdInput: UUID
+    let dispensaryIdInput: UUID
+    let deliveryAddressIdInput: String
+    let paymentMethodIdInput: String
+    let orderItemsInput: [[String: AnyEncodable]]
+    let deliveryFeeInput: Double
+    let taxInput: Double
+
+    enum CodingKeys: String, CodingKey {
+        case userIdInput = "user_id_input"
+        case dispensaryIdInput = "dispensary_id_input"
+        case deliveryAddressIdInput = "delivery_address_id_input"
+        case paymentMethodIdInput = "payment_method_id_input"
+        case orderItemsInput = "order_items_input"
+        case deliveryFeeInput = "delivery_fee_input"
+        case taxInput = "tax_input"
+    }
+}
+
 actor OrderRepository: OrderRepositoryProtocol {
     private let apiClient: APIClient
     private let supabase = SupabaseManager.shared
@@ -37,59 +57,52 @@ actor OrderRepository: OrderRepositoryProtocol {
         deliveryTime: DeliveryTimeSlot? = nil,
         paymentMethod: PaymentMethod
     ) async throws -> Order {
-        // TODO: Create order via Supabase
-        try await Task.sleep(nanoseconds: 500_000_000)
+        guard let userId = try? await supabase.client.auth.session.user.id,
+              let dispensaryId = items.first?.product.dispensaryId else {
+            throw AuthError.noAuthToken
+        }
 
-        // Calculate totals
+        // Prepare parameters for the RPC
         let subtotal = items.reduce(0) { $0 + $1.totalPrice }
         let deliveryFee = 5.99
         let tax = subtotal * 0.15 // 15% tax
-        let total = subtotal + deliveryFee + tax
 
-        // Create mock order
-        let order = Order(
-            id: UUID().uuidString,
-            orderNumber: "DD\(Int.random(in: 100000...999999))",
-            userId: "user_id",
-            items: items.map { OrderItem(
-                id: UUID().uuidString,
-                productId: $0.productId,
-                productName: $0.product.name,
-                productImage: $0.product.images.first,
-                variantId: $0.variant.id,
-                variantSize: $0.variant.size,
-                quantity: $0.quantity,
-                price: $0.variant.price,
-                total: $0.totalPrice
-            )},
-            status: .pending,
-            statusHistory: [
-                OrderStatusUpdate(
-                    id: UUID().uuidString,
-                    status: .pending,
-                    timestamp: Date(),
-                    message: "Order placed"
-                )
-            ],
-            subtotal: subtotal,
-            deliveryFee: deliveryFee,
-            tax: tax,
-            total: total,
-            deliveryAddress: deliveryAddress,
-            deliveryTime: deliveryTime,
-            paymentMethod: paymentMethod,
-            courier: nil,
-            estimatedDelivery: Date().addingTimeInterval(2700), // 45 min
-            actualDelivery: nil,
-            createdAt: Date(),
-            updatedAt: Date()
+        // Convert cart items to JSONB for the RPC
+        let orderItemsPayload = items.map { item in
+            [
+                "product_id": item.productId,
+                "variant_id": item.variant.id,
+                "product_name": item.product.name,
+                "product_image": item.product.images.first ?? "",
+                "variant_size": item.variant.size,
+                "quantity": item.quantity,
+                "price": item.variant.price
+            ]
+        }
+
+        let params = CreateOrderParams(
+            userIdInput: userId,
+            dispensaryIdInput: dispensaryId,
+            deliveryAddressIdInput: deliveryAddress.id,
+            paymentMethodIdInput: paymentMethod.id,
+            orderItemsInput: orderItemsPayload,
+            deliveryFeeInput: deliveryFee,
+            taxInput: tax
         )
 
-        // Cache active order
-        activeOrderCache = order
+        // Call the RPC
+        let createdOrder: Order = try await supabase.client
+            .rpc("handle_new_order", params: params)
+            .select()
+            .single()
+            .execute()
+            .value
+
+        // Cache the newly created order as the active order
+        activeOrderCache = createdOrder
         activeOrderCacheTime = Date()
 
-        return order
+        return createdOrder
     }
 
     func fetchOrders(status: OrderStatus? = nil) async throws -> [Order] {

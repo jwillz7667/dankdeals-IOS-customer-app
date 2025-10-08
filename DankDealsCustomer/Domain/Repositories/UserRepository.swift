@@ -84,44 +84,85 @@ actor UserRepository: UserRepositoryProtocol {
             return cached
         }
 
-        // TODO: Fetch from Supabase
-        try await Task.sleep(nanoseconds: 300_000_000)
+        guard let userId = try? await supabase.client.auth.session.user.id else {
+            throw AuthError.noAuthToken
+        }
 
-        let addresses = [Address.sample, Address.sample2]
+        let response: [Address] = try await supabase.client
+            .from("addresses")
+            .select()
+            .eq("user_id", value: userId)
+            .order("is_default", ascending: false)
+            .order("created_at", ascending: false)
+            .execute()
+            .value
 
         // Update cache
-        cachedAddresses = addresses
+        cachedAddresses = response
+        cacheTimestamp = Date()
 
-        return addresses
+        return response
     }
 
     func addAddress(_ address: Address) async throws -> Address {
-        // TODO: Insert via Supabase
-        try await Task.sleep(nanoseconds: 300_000_000)
+        guard let userId = try? await supabase.client.auth.session.user.id else {
+            throw AuthError.noAuthToken
+        }
 
+        var newAddress = address
+        newAddress.userId = userId
+
+        let response: Address = try await supabase.client
+            .from("addresses")
+            .insert(newAddress, returning: .representation)
+            .select()
+            .single()
+            .execute()
+            .value
+
+        // Invalidate cache
         cachedAddresses = nil
-        return address
+
+        return response
     }
 
     func updateAddress(id: String, updates: [String: Any]) async throws -> Address {
-        // TODO: Update via Supabase
-        try await Task.sleep(nanoseconds: 300_000_000)
+        // Note: The `updates` dictionary must contain values compatible with JSON encoding.
+        let response: Address = try await supabase.client
+            .from("addresses")
+            .update(updates, returning: .representation)
+            .eq("id", value: id)
+            .select()
+            .single()
+            .execute()
+            .value
 
+        // Invalidate cache
         cachedAddresses = nil
-        return Address.sample
+
+        return response
     }
 
     func deleteAddress(id: String) async throws {
-        // TODO: Delete via Supabase
-        try await Task.sleep(nanoseconds: 200_000_000)
+        _ = try await supabase.client
+            .from("addresses")
+            .delete()
+            .eq("id", value: id)
+            .execute()
 
+        // Invalidate cache
         cachedAddresses = nil
     }
 
     func setDefaultAddress(id: String) async throws {
-        // TODO: Update via Supabase
-        try await Task.sleep(nanoseconds: 200_000_000)
+        // The database trigger `ensure_single_default_address` handles unsetting the old default.
+        _ = try await supabase.client
+            .from("addresses")
+            .update(["is_default": true])
+            .eq("id", value: id)
+            .execute()
 
+        // Invalidate cache to reflect changes
         cachedAddresses = nil
     }
 
@@ -135,36 +176,68 @@ actor UserRepository: UserRepositoryProtocol {
             return cached
         }
 
-        // TODO: Fetch from Supabase
-        try await Task.sleep(nanoseconds: 300_000_000)
+        guard let userId = try? await supabase.client.auth.session.user.id else {
+            throw AuthError.noAuthToken
+        }
 
-        let methods = [PaymentMethod.sample, PaymentMethod.cash]
+        let response: [PaymentMethod] = try await supabase.client
+            .from("payment_methods")
+            .select()
+            .eq("user_id", value: userId)
+            .order("is_default", ascending: false)
+            .order("created_at", ascending: false)
+            .execute()
+            .value
 
         // Update cache
-        cachedPaymentMethods = methods
+        cachedPaymentMethods = response
+        cacheTimestamp = Date()
 
-        return methods
+        return response
     }
 
     func addPaymentMethod(_ method: PaymentMethod) async throws -> PaymentMethod {
-        // TODO: Insert via Supabase
-        try await Task.sleep(nanoseconds: 300_000_000)
+        guard let userId = try? await supabase.client.auth.session.user.id else {
+            throw AuthError.noAuthToken
+        }
 
+        var newMethod = method
+        newMethod.userId = userId
+
+        let response: PaymentMethod = try await supabase.client
+            .from("payment_methods")
+            .insert(newMethod, returning: .representation)
+            .select()
+            .single()
+            .execute()
+            .value
+
+        // Invalidate cache
         cachedPaymentMethods = nil
-        return method
+
+        return response
     }
 
     func deletePaymentMethod(id: String) async throws {
-        // TODO: Delete via Supabase
-        try await Task.sleep(nanoseconds: 200_000_000)
+        _ = try await supabase.client
+            .from("payment_methods")
+            .delete()
+            .eq("id", value: id)
+            .execute()
 
+        // Invalidate cache
         cachedPaymentMethods = nil
     }
 
     func setDefaultPaymentMethod(id: String) async throws {
-        // TODO: Update via Supabase
-        try await Task.sleep(nanoseconds: 200_000_000)
+        // The database trigger `ensure_single_default_payment` handles unsetting the old default.
+        _ = try await supabase.client
+            .from("payment_methods")
+            .update(["is_default": true])
+            .eq("id", value: id)
+            .execute()
 
+        // Invalidate cache to reflect changes
         cachedPaymentMethods = nil
     }
 

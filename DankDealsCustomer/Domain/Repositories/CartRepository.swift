@@ -120,9 +120,22 @@ actor CartRepository: CartRepositoryProtocol {
     }
 
     func clearCart() async throws {
-        // TODO: Clear via Supabase
-        try await Task.sleep(nanoseconds: 200_000_000)
+        guard let userId = try? await supabase.client.auth.session.user.id else {
+            // If no user is logged in, there's nothing to clear from the backend.
+            // We can just clear the local cache and return.
+            cachedCart = .empty
+            cacheTimestamp = Date()
+            return
+        }
 
+        // Delete all cart items for the current user from the database
+        _ = try await supabase.client
+            .from("cart_items")
+            .delete()
+            .eq("user_id", value: userId)
+            .execute()
+
+        // Clear local cache after successful deletion
         cachedCart = .empty
         cacheTimestamp = Date()
     }
